@@ -50,10 +50,17 @@ const LecturesPage = lazy(() =>
   })),
 );
 
+import { SkeletonBlock } from '../components/ui/Skeleton';
+
 function RouteLoadingFallback() {
   return (
-    <div className="py-12 text-center text-xs font-medium text-slate-500">
-      Loading view...
+    <div className="space-y-3 py-4" aria-label="Loading view">
+      <SkeletonBlock className="h-24 w-full" />
+      <div className="grid grid-cols-2 gap-3">
+        <SkeletonBlock className="h-24 w-full" />
+        <SkeletonBlock className="h-24 w-full" />
+      </div>
+      <SkeletonBlock className="h-44 w-full" />
     </div>
   );
 }
@@ -63,12 +70,12 @@ export function App() {
 
   if (error) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[#f8fafc] p-4">
-        <div className="max-w-sm rounded-2xl border border-rose-200 bg-white p-5 text-center shadow-sm">
-          <h1 className="text-base font-bold text-slate-900">
+      <div className="flex min-h-dvh items-center justify-center p-4">
+        <div className="glass-panel max-w-sm rounded-2xl border-rose-400/30 p-5 text-center">
+          <h1 className="text-base font-bold text-slate-50">
             Storage Initialization Error
           </h1>
-          <p className="mt-2 text-xs text-slate-600">{error}</p>
+          <p className="mt-2 text-xs text-slate-300">{error}</p>
         </div>
       </div>
     );
@@ -76,12 +83,12 @@ export function App() {
 
   if (!ready) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[#f8fafc] p-4">
+      <div className="flex min-h-dvh items-center justify-center p-4">
         <div className="text-center">
-          <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-xs font-bold text-white">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 text-xs font-extrabold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.4)]">
             JEE
           </div>
-          <p className="mt-2.5 text-xs font-medium text-slate-500">
+          <p className="mt-3 text-xs font-medium text-slate-400">
             Initializing local database...
           </p>
         </div>

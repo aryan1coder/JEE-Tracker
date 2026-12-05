@@ -182,12 +182,12 @@ export function ExportPage() {
     <div className="space-y-4">
       <div>
         <div className="flex items-center gap-2">
-          <h1 className="text-lg font-bold text-slate-900">
+          <h1 className="text-lg font-bold text-slate-50">
             ChatGPT Export &amp; Plan Loop
           </h1>
-          <Badge tone="blue">Zero API Cost</Badge>
+          <Badge tone="cyan">Zero API Cost</Badge>
         </div>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-400">
           Export progress for ChatGPT analysis, generate a plan prompt, or
           export your current planner.
         </p>
@@ -200,8 +200,8 @@ export function ExportPage() {
           onClick={() => setSection('analysis')}
           className={`min-h-[42px] rounded-xl border px-2 text-xs font-semibold cursor-pointer ${
             section === 'analysis'
-              ? 'border-slate-900 bg-slate-900 text-white'
-              : 'border-slate-200 bg-white text-slate-700'
+              ? 'border-cyan-400/40 bg-cyan-500/20 text-cyan-200'
+              : 'border-white/12 bg-white/5 text-slate-300 hover:bg-white/10'
           }`}
         >
           Analysis Report
@@ -211,8 +211,8 @@ export function ExportPage() {
           onClick={() => setSection('plan-request')}
           className={`min-h-[42px] rounded-xl border px-2 text-xs font-semibold cursor-pointer ${
             section === 'plan-request'
-              ? 'border-slate-900 bg-slate-900 text-white'
-              : 'border-slate-200 bg-white text-slate-700'
+              ? 'border-cyan-400/40 bg-cyan-500/20 text-cyan-200'
+              : 'border-white/12 bg-white/5 text-slate-300 hover:bg-white/10'
           }`}
         >
           Plan Request
@@ -222,8 +222,8 @@ export function ExportPage() {
           onClick={() => setSection('current-plan')}
           className={`min-h-[42px] rounded-xl border px-2 text-xs font-semibold cursor-pointer ${
             section === 'current-plan'
-              ? 'border-slate-900 bg-slate-900 text-white'
-              : 'border-slate-200 bg-white text-slate-700'
+              ? 'border-cyan-400/40 bg-cyan-500/20 text-cyan-200'
+              : 'border-white/12 bg-white/5 text-slate-300 hover:bg-white/10'
           }`}
         >
           Current Plan
@@ -231,9 +231,9 @@ export function ExportPage() {
       </div>
 
       {/* Primary Action Card */}
-      <Card className="border-blue-200 bg-blue-50/40">
+      <Card className="border-cyan-400/30 bg-gradient-to-br from-blue-500/15 to-cyan-500/10">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 text-slate-950">
             {section === 'plan-request' ? (
               <Sparkles className="h-5 w-5" />
             ) : (
@@ -241,13 +241,13 @@ export function ExportPage() {
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="text-sm font-bold text-slate-900">
+            <h2 className="text-sm font-bold text-slate-50">
               {section === 'analysis' && 'EXPORT REPORT FOR CHATGPT'}
               {section === 'plan-request' &&
                 'GENERATE PLAN REQUEST FOR CHATGPT'}
               {section === 'current-plan' && 'EXPORT CURRENT PLAN'}
             </h2>
-            <p className="mt-0.5 text-xs text-slate-600">
+            <p className="mt-0.5 text-xs text-slate-300">
               {section === 'analysis' &&
                 'Includes your profile, sprint window, study history, chapter statuses, PYQ accuracy, mock tests, weak chapters, and anti-hallucination prompt.'}
               {section === 'plan-request' &&
@@ -293,7 +293,7 @@ export function ExportPage() {
       {section === 'analysis' && (
         <Card className="space-y-3">
           <div>
-            <span className="text-xs font-semibold text-slate-700">
+            <span className="text-xs font-semibold text-slate-300">
               Report Scope
             </span>
             <div className="mt-1.5 grid grid-cols-2 gap-2">
@@ -302,8 +302,8 @@ export function ExportPage() {
                 onClick={() => setMode('complete')}
                 className={`min-h-[40px] rounded-xl border px-3 text-xs font-semibold cursor-pointer ${
                   mode === 'complete'
-                    ? 'border-blue-600 bg-blue-50 text-blue-700'
-                    : 'border-slate-200 bg-white text-slate-700'
+                    ? 'border-cyan-400/40 bg-cyan-500/20 text-cyan-200'
+                    : 'border-white/12 bg-white/5 text-slate-300'
                 }`}
               >
                 Complete Preparation
@@ -313,8 +313,8 @@ export function ExportPage() {
                 onClick={() => setMode('latest-mock')}
                 className={`min-h-[40px] rounded-xl border px-3 text-xs font-semibold cursor-pointer ${
                   mode === 'latest-mock'
-                    ? 'border-blue-600 bg-blue-50 text-blue-700'
-                    : 'border-slate-200 bg-white text-slate-700'
+                    ? 'border-cyan-400/40 bg-cyan-500/20 text-cyan-200'
+                    : 'border-white/12 bg-white/5 text-slate-300'
                 }`}
               >
                 Latest Mock Focus
@@ -323,7 +323,7 @@ export function ExportPage() {
           </div>
 
           <div>
-            <span className="text-xs font-semibold text-slate-700">
+            <span className="text-xs font-semibold text-slate-300">
               Export Format
             </span>
             <div className="mt-1.5 grid grid-cols-3 gap-2">
@@ -340,8 +340,8 @@ export function ExportPage() {
                   onClick={() => setFormat(key)}
                   className={`min-h-[40px] rounded-xl border px-2 text-xs font-semibold cursor-pointer ${
                     format === key
-                      ? 'border-slate-900 bg-slate-900 text-white'
-                      : 'border-slate-200 bg-white text-slate-700'
+                      ? 'border-blue-400/40 bg-blue-500/25 text-blue-200'
+                      : 'border-white/12 bg-white/5 text-slate-300'
                   }`}
                 >
                   {label}
@@ -352,7 +352,7 @@ export function ExportPage() {
 
           {format === 'csv' && (
             <div>
-              <span className="text-xs font-semibold text-slate-700">
+              <span className="text-xs font-semibold text-slate-300">
                 CSV Dataset
               </span>
               <div className="mt-1.5 grid grid-cols-3 gap-2">
@@ -369,8 +369,8 @@ export function ExportPage() {
                     onClick={() => setCsvTarget(key)}
                     className={`min-h-[36px] rounded-lg border px-2 text-xs font-medium cursor-pointer ${
                       csvTarget === key
-                        ? 'border-blue-600 bg-blue-50 text-blue-700'
-                        : 'border-slate-200 bg-white text-slate-700'
+                        ? 'border-cyan-400/40 bg-cyan-500/20 text-cyan-200'
+                        : 'border-white/12 bg-white/5 text-slate-300'
                     }`}
                   >
                     {label}
@@ -402,7 +402,7 @@ export function ExportPage() {
       {/* Configuration for Current Plan */}
       {section === 'current-plan' && (
         <Card className="space-y-2">
-          <span className="text-xs font-semibold text-slate-700">
+          <span className="text-xs font-semibold text-slate-300">
             Plan Export Format
           </span>
           <div className="grid grid-cols-2 gap-2">
@@ -411,8 +411,8 @@ export function ExportPage() {
               onClick={() => setPlanFormat('json')}
               className={`min-h-[40px] rounded-xl border px-3 text-xs font-semibold cursor-pointer ${
                 planFormat === 'json'
-                  ? 'border-blue-600 bg-blue-50 text-blue-700'
-                  : 'border-slate-200 bg-white text-slate-700'
+                  ? 'border-cyan-400/40 bg-cyan-500/20 text-cyan-200'
+                  : 'border-white/12 bg-white/5 text-slate-300'
               }`}
             >
               Schema v1.0 JSON
@@ -422,8 +422,8 @@ export function ExportPage() {
               onClick={() => setPlanFormat('markdown')}
               className={`min-h-[40px] rounded-xl border px-3 text-xs font-semibold cursor-pointer ${
                 planFormat === 'markdown'
-                  ? 'border-blue-600 bg-blue-50 text-blue-700'
-                  : 'border-slate-200 bg-white text-slate-700'
+                  ? 'border-cyan-400/40 bg-cyan-500/20 text-cyan-200'
+                  : 'border-white/12 bg-white/5 text-slate-300'
               }`}
             >
               Markdown (.md)
@@ -434,15 +434,15 @@ export function ExportPage() {
 
       {/* Preview */}
       <Card>
-        <div className="flex items-center justify-between mb-2">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
             Output Preview
           </h2>
           <span className="text-[11px] text-slate-400 tabular-nums">
             {reportContent.length} chars
           </span>
         </div>
-        <pre className="max-h-80 overflow-auto rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-800 whitespace-pre-wrap">
+        <pre className="max-h-80 overflow-auto rounded-xl border border-white/10 bg-slate-950/70 p-3 text-[11px] leading-relaxed text-slate-200 whitespace-pre-wrap">
           {reportContent}
         </pre>
       </Card>

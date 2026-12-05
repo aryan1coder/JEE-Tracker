@@ -149,7 +149,7 @@ export function MockTestForm({
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700"
+          className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-xs font-medium text-rose-300"
         >
           {error}
         </div>
@@ -190,12 +190,12 @@ export function MockTestForm({
         required
       />
 
-      <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2.5">
+      <div className="glass-subtle rounded-xl p-3 space-y-2.5">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-slate-800">
+          <span className="text-xs font-bold text-slate-200">
             Subject-wise Marks
           </span>
-          <span className="text-xs font-bold text-blue-700 tabular-nums">
+          <span className="text-xs font-bold text-cyan-300 tabular-nums">
             Total: {totalMarks}
           </span>
         </div>
@@ -221,16 +221,16 @@ export function MockTestForm({
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2.5">
+      <div className="glass-subtle rounded-xl p-3 space-y-2.5">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-slate-800">
+          <span className="text-xs font-bold text-slate-200">
             Question Breakdown
           </span>
           <span
             className={`text-xs font-semibold tabular-nums ${
               Math.abs(expectedFromCounts - totalMarks) < 0.01
-                ? 'text-emerald-700'
-                : 'text-amber-700'
+                ? 'text-emerald-300'
+                : 'text-amber-300'
             }`}
           >
             Scheme calc: {expectedFromCounts}
@@ -260,12 +260,12 @@ export function MockTestForm({
           />
         </div>
 
-        <label className="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer pt-1">
+        <label className="flex items-center gap-2 text-xs font-medium text-slate-300 cursor-pointer pt-1">
           <input
             type="checkbox"
             checked={useCustomScheme}
             onChange={(e) => setUseCustomScheme(e.target.checked)}
-            className="h-4 w-4 rounded accent-blue-600"
+            className="h-4 w-4 rounded accent-cyan-400"
           />
           Custom marking scheme (default +{defaultScheme.correctMarks},{' '}
           {defaultScheme.incorrectMarks}, {defaultScheme.unattemptedMarks})
@@ -296,7 +296,7 @@ export function MockTestForm({
       </div>
 
       <div>
-        <span className="text-xs font-semibold text-slate-700">
+        <span className="text-xs font-semibold text-slate-300">
           Repeated Mistake Categories
         </span>
         <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -309,8 +309,8 @@ export function MockTestForm({
                 onClick={() => toggleMistake(cat)}
                 className={`min-h-[34px] rounded-lg border px-2.5 text-xs font-medium transition-colors cursor-pointer ${
                   active
-                    ? 'border-blue-600 bg-blue-50 text-blue-700'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                    ? 'border-cyan-400/50 bg-cyan-500/20 text-cyan-200'
+                    : 'border-white/12 bg-white/5 text-slate-300 hover:bg-white/10'
                 }`}
               >
                 {cat}

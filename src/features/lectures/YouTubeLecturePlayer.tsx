@@ -1,4 +1,10 @@
-import { AlertTriangle, CheckCircle2, ExternalLink } from 'lucide-react';
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ExternalLink,
+  Pause,
+  Play,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
@@ -15,6 +21,8 @@ interface YTPlayerInstance {
   getCurrentTime: () => number;
   getDuration: () => number;
   getPlayerState: () => number;
+  playVideo?: () => void;
+  pauseVideo?: () => void;
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   destroy: () => void;
 }
@@ -46,6 +54,7 @@ declare global {
   }
 }
 
+const YT_API_SRC = 'https://www.youtube.com/iframe_api';
 let ytApiPromise: Promise<YTNamespace> | null = null;
 
 function loadYouTubeIframeApi(): Promise<YTNamespace> {
@@ -58,28 +67,69 @@ function loadYouTubeIframeApi(): Promise<YTNamespace> {
   if (ytApiPromise) return ytApiPromise;
 
   ytApiPromise = new Promise<YTNamespace>((resolve, reject) => {
-    const existingScript = document.querySelector(
-      'script[src="https://www.youtube.com/iframe_api"]',
-    );
+    let settled = false;
+    let pollTimer: number | undefined;
+    let timeoutTimer: number | undefined;
+
+    const cleanupTimers = () => {
+      if (pollTimer !== undefined) window.clearInterval(pollTimer);
+      if (timeoutTimer !== undefined) window.clearTimeout(timeoutTimer);
+    };
+
+    const finishResolve = (yt: YTNamespace) => {
+      if (settled) return;
+      settled = true;
+      cleanupTimers();
+      resolve(yt);
+    };
+
+    const finishReject = (err: Error) => {
+      if (settled) return;
+      settled = true;
+      cleanupTimers();
+      ytApiPromise = null;
+      reject(err);
+    };
+
     const prevCallback = window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady = () => {
-      if (prevCallback) prevCallback();
+      try {
+        prevCallback?.();
+      } catch {
+        // Ignore errors from any prior external callback
+      }
       if (window.YT?.Player) {
-        resolve(window.YT);
-      } else {
-        reject(new Error('YouTube IFrame API failed to initialize.'));
+        finishResolve(window.YT);
       }
     };
 
+    // Fallback poll in case script was pre-loaded or callback already fired
+    pollTimer = window.setInterval(() => {
+      if (window.YT?.Player) {
+        finishResolve(window.YT);
+      }
+    }, 100);
+
+    timeoutTimer = window.setTimeout(() => {
+      finishReject(
+        new Error(
+          'Timed out waiting for the YouTube IFrame API. Check your network connection.',
+        ),
+      );
+    }, 15000);
+
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      `script[src="${YT_API_SRC}"]`,
+    );
     if (!existingScript) {
       const script = document.createElement('script');
-      script.src = 'https://www.youtube.com/iframe_api';
+      script.src = YT_API_SRC;
       script.async = true;
       script.onerror = () => {
-        ytApiPromise = null;
-        reject(
+        script.remove();
+        finishReject(
           new Error(
-            'Could not load YouTube IFrame API. Check your internet connection.',
+            'Could not load YouTube IFrame API. Check your internet connection or content blockers.',
           ),
         );
       };
@@ -143,6 +193,8 @@ export function YouTubeLecturePlayer({
   thresholdRef.current = completionThreshold;
 
   const [loading, setLoading] = useState(true);
+  const [playerReady, setPlayerReady] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [playerError, setPlayerError] = useState<string | null>(null);
   const [statusLabel, setStatusLabel] = useState('Ready to play');
 
@@ -172,6 +224,8 @@ export function YouTubeLecturePlayer({
     readyRef.current = false;
     stateRef.current = -1;
     setLoading(true);
+    setPlayerReady(false);
+    setIsPlaying(false);
     setPlayerError(null);
     setStatusLabel('Loading player...');
 
@@ -182,25 +236,33 @@ export function YouTubeLecturePlayer({
         const mountEl = document.createElement('div');
         containerRef.current.appendChild(mountEl);
 
+        const startSec = Math.floor(lecture.lastPositionSeconds);
+        const playerVars: Record<string, number | string> = {
+          autoplay: 0,
+          enablejsapi: 1,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          origin: window.location.origin,
+        };
+        if (startSec > 0) {
+          playerVars.start = startSec;
+        }
+
         playerRef.current = new YT.Player(mountEl, {
           videoId: lecture.youtubeVideoId,
           width: '100%',
           height: '100%',
-          playerVars: {
-            autoplay: 0,
-            start: Math.floor(lecture.lastPositionSeconds),
-            rel: 0,
-            modestbranding: 1,
-            playsinline: 1,
-          },
+          playerVars,
           events: {
             onReady: () => {
               if (!active) return;
               readyRef.current = true;
               setLoading(false);
+              setPlayerReady(true);
               setStatusLabel(
-                lecture.lastPositionSeconds > 0
-                  ? `Ready to resume at ${formatVideoTime(lecture.lastPositionSeconds)}`
+                startSec > 0
+                  ? `Ready to resume at ${formatVideoTime(startSec)}`
                   : 'Ready to play',
               );
             },
@@ -208,11 +270,14 @@ export function YouTubeLecturePlayer({
               if (!active) return;
               stateRef.current = event.data;
               if (event.data === 1) {
+                setIsPlaying(true);
                 setStatusLabel('Playing · tracking progress');
               } else if (event.data === 2) {
+                setIsPlaying(false);
                 setStatusLabel('Paused · position saved');
                 void persistSnapshot(event.target, true);
               } else if (event.data === 0) {
+                setIsPlaying(false);
                 setStatusLabel('Ended · progress saved');
                 void persistSnapshot(event.target, true);
               } else if (event.data === 3) {
@@ -223,6 +288,8 @@ export function YouTubeLecturePlayer({
               if (!active) return;
               readyRef.current = false;
               setLoading(false);
+              setPlayerReady(false);
+              setIsPlaying(false);
               const mapped = mapYouTubeError(event.data);
               setPlayerError(mapped.message);
               setStatusLabel('Unavailable');
@@ -236,6 +303,7 @@ export function YouTubeLecturePlayer({
       .catch((err: unknown) => {
         if (!active) return;
         setLoading(false);
+        setPlayerReady(false);
         setPlayerError(
           err instanceof Error
             ? err.message
@@ -260,16 +328,29 @@ export function YouTubeLecturePlayer({
       } catch {
         // Ignore destroy errors
       }
+      if (containerRef.current) {
+        containerRef.current.innerHTML = '';
+      }
       playerRef.current = null;
     };
     // Re-initialize only when lecture id or videoId changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lecture.id, lecture.youtubeVideoId]);
 
+  const handleTogglePlay = () => {
+    const player = playerRef.current;
+    if (!player || !readyRef.current) return;
+    if (isPlaying) {
+      player.pauseVideo?.();
+    } else {
+      player.playVideo?.();
+    }
+  };
+
   return (
     <div className="space-y-3">
       <div
-        className={`relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 ${
+        className={`relative w-full overflow-hidden rounded-2xl border border-white/15 bg-slate-950 ${
           playerError ? 'min-h-[196px] py-5 px-4' : 'aspect-video'
         }`}
       >
@@ -299,7 +380,7 @@ export function YouTubeLecturePlayer({
         )}
       </div>
 
-      <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+      <div className="glass-subtle space-y-2 rounded-xl p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <Badge
@@ -322,11 +403,11 @@ export function YouTubeLecturePlayer({
                   : 'Manual'}
               </Badge>
             )}
-            <span className="text-[11px] font-medium text-slate-500">
+            <span className="text-[11px] font-medium text-slate-300">
               {statusLabel}
             </span>
           </div>
-          <span className="text-xs font-bold text-slate-900 tabular-nums">
+          <span className="text-xs font-bold text-cyan-300 tabular-nums">
             {lecture.watchedPercentage}% watched
           </span>
         </div>
@@ -338,23 +419,45 @@ export function YouTubeLecturePlayer({
           tone={lecture.status === 'COMPLETED' ? 'green' : 'blue'}
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 tabular-nums">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300 tabular-nums">
           <span>
             Last position: {formatVideoTime(lecture.lastPositionSeconds)}
             {lecture.durationSeconds > 0
               ? ` / ${formatVideoTime(lecture.durationSeconds)}`
               : ''}
           </span>
-          <Button
-            size="sm"
-            variant={lecture.status === 'COMPLETED' ? 'secondary' : 'primary'}
-            onClick={() => void toggleLectureManualComplete(lecture.id)}
-          >
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            {lecture.status === 'COMPLETED'
-              ? 'Unmark Completed'
-              : 'Mark Completed'}
-          </Button>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {!playerError && (
+              <Button
+                size="sm"
+                variant="secondary"
+                disabled={!playerReady}
+                onClick={handleTogglePlay}
+              >
+                {isPlaying ? (
+                  <>
+                    <Pause className="h-3.5 w-3.5" />
+                    Pause
+                  </>
+                ) : (
+                  <>
+                    <Play className="h-3.5 w-3.5" />
+                    Play
+                  </>
+                )}
+              </Button>
+            )}
+            <Button
+              size="sm"
+              variant={lecture.status === 'COMPLETED' ? 'secondary' : 'primary'}
+              onClick={() => void toggleLectureManualComplete(lecture.id)}
+            >
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              {lecture.status === 'COMPLETED'
+                ? 'Unmark Completed'
+                : 'Mark Completed'}
+            </Button>
+          </div>
         </div>
 
         <p className="text-[10px] text-slate-400">

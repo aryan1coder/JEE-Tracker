@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { JeeCommandCenterDB } from '../database/db';
 import { ensureDatabaseSeeded } from '../database/seed';
@@ -230,7 +230,9 @@ describe('IndexedDB Persistence, Backup v3, and Mocked YouTube Player', () => {
 
     // Simulate non-embeddable YouTube error 150
     await vi.waitFor(() => expect(capturedOnError).toBeDefined());
-    capturedOnError?.({ data: 150 });
+    act(() => {
+      capturedOnError?.({ data: 150 });
+    });
 
     expect(
       await screen.findByText(/Embedding is disabled by the video owner/i),

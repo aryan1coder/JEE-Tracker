@@ -111,7 +111,7 @@ export function StudySessionForm({
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700"
+          className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-xs font-medium text-rose-300"
         >
           {error}
         </div>
@@ -205,12 +205,12 @@ export function StudySessionForm({
           value={revisionSessions}
           onChange={(e) => setRevisionSessions(e.target.value)}
         />
-        <label className="flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-medium text-slate-800 cursor-pointer">
+        <label className="flex min-h-[44px] items-center gap-2 rounded-xl border border-white/12 bg-slate-950/60 px-3 text-sm font-medium text-slate-200 cursor-pointer">
           <input
             type="checkbox"
             checked={completed}
             onChange={(e) => setCompleted(e.target.checked)}
-            className="h-4 w-4 rounded accent-blue-600"
+            className="h-4 w-4 rounded accent-cyan-400"
           />
           Task Completed
         </label>

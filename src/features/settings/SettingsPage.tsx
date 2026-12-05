@@ -144,17 +144,17 @@ export function SettingsPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-lg font-bold text-slate-900">
+        <h1 className="text-lg font-bold text-slate-50">
           Settings &amp; Backup
         </h1>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-400">
           Configure your sprint target and manage local IndexedDB backups.
         </p>
       </div>
 
       {/* Preparation Profile */}
       <Card>
-        <h2 className="text-sm font-bold text-slate-900">
+        <h2 className="text-sm font-bold text-slate-100">
           Preparation Configuration
         </h2>
         <form
@@ -162,12 +162,12 @@ export function SettingsPage() {
           className="mt-3 space-y-3"
         >
           {profileError && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+            <div className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-xs text-rose-300">
               {profileError}
             </div>
           )}
           {profileMessage && (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-700">
+            <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-3 py-2 text-xs text-emerald-300">
               {profileMessage}
             </div>
           )}
@@ -271,7 +271,7 @@ export function SettingsPage() {
       {/* Backup & Restore */}
       <Card className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold text-slate-900">
+          <h2 className="text-sm font-bold text-slate-100">
             Backup &amp; Restore
           </h2>
           <Badge tone="neutral">Schema v{BACKUP_SCHEMA_VERSION}</Badge>
@@ -280,8 +280,8 @@ export function SettingsPage() {
         <div
           className={`rounded-xl border px-3 py-2 text-xs ${
             profile.lastBackupAt
-              ? 'border-slate-200 bg-slate-50 text-slate-700'
-              : 'border-amber-200 bg-amber-50 text-amber-900'
+              ? 'border-white/12 bg-white/5 text-slate-300'
+              : 'border-amber-400/35 bg-amber-500/15 text-amber-200'
           }`}
         >
           {profile.lastBackupAt
@@ -292,13 +292,13 @@ export function SettingsPage() {
         {backupError && (
           <div
             role="alert"
-            className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700"
+            className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-xs font-medium text-rose-300"
           >
             {backupError}
           </div>
         )}
         {backupStatus && (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700">
+          <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-3 py-2 text-xs font-medium text-emerald-300">
             {backupStatus}
           </div>
         )}
@@ -325,7 +325,7 @@ export function SettingsPage() {
           />
         </div>
 
-        <div className="border-t border-slate-100 pt-3">
+        <div className="border-t border-white/10 pt-3">
           <Button
             variant="danger"
             size="sm"
@@ -341,8 +341,8 @@ export function SettingsPage() {
       <Card className="space-y-2.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-emerald-600" />
-            <h2 className="text-sm font-bold text-slate-900">
+            <ShieldCheck className="h-4 w-4 text-emerald-400" />
+            <h2 className="text-sm font-bold text-slate-100">
               Syllabus Data Integrity
             </h2>
           </div>
@@ -350,21 +350,21 @@ export function SettingsPage() {
             {integrity.report.consistent ? 'Consistent' : 'Needs Reconciliation'}
           </Badge>
         </div>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-400">
           Canonical JEE Main Paper 1 syllabus: {integrity.report.canonicalTotal}{' '}
           units · Database records: {integrity.report.databaseTotal}
         </p>
-        <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-2.5 text-center text-xs tabular-nums">
+        <div className="glass-subtle grid grid-cols-3 gap-2 rounded-xl p-2.5 text-center text-xs tabular-nums">
           {integrity.report.subjectBreakdown.map((sb) => (
             <div key={sb.subject}>
-              <div className="text-[10px] font-semibold text-slate-500">
+              <div className="text-[10px] font-semibold text-slate-400">
                 {sb.subject}
               </div>
-              <div className="font-bold text-slate-900">
+              <div className="font-bold text-slate-100">
                 {sb.officialInDbCount}/{sb.canonicalCount}
               </div>
               {sb.outsideSyllabusCount > 0 && (
-                <div className="text-[10px] text-amber-700">
+                <div className="text-[10px] text-amber-300">
                   +{sb.outsideSyllabusCount} preserved
                 </div>
               )}

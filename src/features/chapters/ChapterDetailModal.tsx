@@ -140,16 +140,16 @@ export function ChapterDetailModal({
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700"
+          className="rounded-xl border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-xs font-medium text-rose-300"
         >
           {error}
         </div>
       )}
 
       {/* Priority Transparency Box */}
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1.5">
+      <div className="glass-subtle rounded-xl p-3 space-y-1.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-bold text-slate-800">
+          <span className="text-xs font-bold text-slate-100">
             Intelligent Priority: {previewEvaluation.effectivePriority}
           </span>
           <div className="flex items-center gap-1">
@@ -161,7 +161,7 @@ export function ChapterDetailModal({
             </Badge>
           </div>
         </div>
-        <ul className="list-disc pl-4 text-[11px] text-slate-600 space-y-0.5">
+        <ul className="list-disc pl-4 text-[11px] text-slate-300 space-y-0.5">
           {previewEvaluation.reasons.map((r, i) => (
             <li key={i}>{r}</li>
           ))}
@@ -217,10 +217,10 @@ export function ChapterDetailModal({
 
       <div>
         <div className="mb-1.5 flex items-center justify-between">
-          <span className="text-xs font-semibold text-slate-700">
+          <span className="text-xs font-semibold text-slate-300">
             Confidence Rating
           </span>
-          <span className="text-xs font-bold text-blue-600 tabular-nums">
+          <span className="text-xs font-bold text-cyan-300 tabular-nums">
             {confidence} / 5
           </span>
         </div>
@@ -232,8 +232,8 @@ export function ChapterDetailModal({
               onClick={() => setConfidence(rating)}
               className={`min-h-[40px] rounded-xl border text-sm font-semibold transition-colors cursor-pointer ${
                 confidence === rating
-                  ? 'border-blue-600 bg-blue-600 text-white'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-cyan-400/50 bg-cyan-500/25 text-cyan-200'
+                  : 'border-white/12 bg-white/5 text-slate-300 hover:bg-white/10'
               }`}
             >
               {rating}
@@ -274,11 +274,11 @@ export function ChapterDetailModal({
       />
 
       {/* LECTURE LIBRARY */}
-      <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2.5">
+      <div className="glass-subtle rounded-xl p-3 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
-            <Video className="h-4 w-4 text-blue-600" />
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
+            <Video className="h-4 w-4 text-cyan-400" />
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-100">
               LECTURE LIBRARY
             </span>
           </div>
@@ -323,9 +323,9 @@ export function ChapterDetailModal({
         )}
 
         {lectureFormOpen && (
-          <div className="rounded-xl border border-blue-200 bg-white p-2.5 space-y-2">
+          <div className="rounded-xl border border-cyan-400/30 bg-slate-950/60 p-2.5 space-y-2">
             {lecError && (
-              <div className="rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs text-rose-700">
+              <div className="rounded-lg border border-rose-400/30 bg-rose-500/15 px-2.5 py-1.5 text-xs text-rose-300">
                 {lecError}
               </div>
             )}
@@ -409,18 +409,18 @@ export function ChapterDetailModal({
             {chapterLectures.map((lec) => (
               <div
                 key={lec.id}
-                className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-2"
+                className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-slate-950/50 p-2"
               >
                 <img
                   src={getYouTubeThumbnailUrl(lec.youtubeVideoId)}
                   alt={lec.title}
-                  className="h-12 w-18 shrink-0 rounded-lg border border-slate-200 object-cover bg-slate-100"
+                  className="h-12 w-18 shrink-0 rounded-lg border border-white/15 object-cover bg-slate-900"
                 />
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-xs font-bold text-slate-900">
+                  <div className="truncate text-xs font-bold text-slate-100">
                     {lec.title}
                   </div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] text-slate-500 tabular-nums">
+                  <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400 tabular-nums">
                     <Badge
                       tone={
                         lec.status === 'COMPLETED'
@@ -466,7 +466,7 @@ export function ChapterDetailModal({
                       type="button"
                       aria-label="Delete lecture"
                       onClick={() => void deleteLectureRecord(lec.id)}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-500/15 hover:text-rose-300 cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

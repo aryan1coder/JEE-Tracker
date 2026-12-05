@@ -2,14 +2,15 @@ interface ProgressBarProps {
   value: number;
   max?: number;
   label?: string;
-  tone?: 'blue' | 'green' | 'amber' | 'slate';
+  tone?: 'blue' | 'cyan' | 'green' | 'amber' | 'slate';
 }
 
 const barColors = {
-  blue: 'bg-blue-600',
-  green: 'bg-emerald-600',
-  amber: 'bg-amber-500',
-  slate: 'bg-slate-600',
+  blue: 'bg-gradient-to-r from-blue-500 to-cyan-400',
+  cyan: 'bg-gradient-to-r from-cyan-400 to-sky-400',
+  green: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+  amber: 'bg-gradient-to-r from-amber-500 to-orange-400',
+  slate: 'bg-slate-400',
 };
 
 export function ProgressBar({
@@ -23,7 +24,7 @@ export function ProgressBar({
 
   return (
     <div
-      className="h-2 w-full overflow-hidden rounded-full bg-slate-100"
+      className="h-2 w-full overflow-hidden rounded-full bg-white/10"
       role="progressbar"
       aria-label={label}
       aria-valuenow={Math.round(pct)}
@@ -31,7 +32,7 @@ export function ProgressBar({
       aria-valuemax={100}
     >
       <div
-        className={`h-full rounded-full transition-all duration-300 ${barColors[tone]}`}
+        className={`h-full rounded-full transition-all duration-500 ease-out ${barColors[tone]}`}
         style={{ width: `${pct}%` }}
       />
     </div>

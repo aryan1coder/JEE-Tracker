@@ -61,10 +61,10 @@ export function StudyTrackerPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-lg font-bold text-slate-900">
+          <h1 className="text-lg font-bold text-slate-50">
             Daily Study Tracker
           </h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             {filtered.length} session(s) · {formatDuration(totalMinutes)} ·{' '}
             {totalPyqs} PYQs
           </p>
@@ -89,10 +89,10 @@ export function StudyTrackerPage() {
                 key={subj}
                 type="button"
                 onClick={() => setSubjectFilter(subj)}
-                className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`min-h-[36px] rounded-lg border px-3 text-xs font-semibold transition-colors cursor-pointer ${
                   subjectFilter === subj
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'border-cyan-400/40 bg-cyan-500/20 text-cyan-200'
+                    : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
                 }`}
               >
                 {subj}
@@ -105,7 +105,7 @@ export function StudyTrackerPage() {
               aria-label="Filter by date"
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
-              className="min-h-[36px] rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700"
+              className="min-h-[36px] rounded-lg border border-white/12 bg-slate-950/70 px-2.5 text-xs text-slate-200"
             />
             {dateFilter && (
               <Button
@@ -146,17 +146,17 @@ export function StudyTrackerPage() {
             return (
               <section key={date} className="space-y-2">
                 <div className="flex items-center justify-between px-1">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                     {formatDisplayDate(date)}
                   </h2>
-                  <span className="text-[11px] font-medium text-slate-500 tabular-nums">
+                  <span className="text-[11px] font-medium text-slate-400 tabular-nums">
                     {dayDone}/{items.length} done · {formatDuration(dayMins)}
                   </span>
                 </div>
 
                 <div className="space-y-2">
                   {items.map((session) => (
-                    <Card key={session.id} padding="sm">
+                    <Card key={session.id} padding="sm" interactive>
                       <div className="flex items-start justify-between gap-2">
                         <button
                           type="button"
@@ -167,9 +167,9 @@ export function StudyTrackerPage() {
                           aria-label={`Toggle completion for ${session.chapterName}`}
                         >
                           {session.completed ? (
-                            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
                           ) : (
-                            <Circle className="mt-0.5 h-5 w-5 shrink-0 text-slate-300" />
+                            <Circle className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" />
                           )}
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-1.5">
@@ -178,10 +178,10 @@ export function StudyTrackerPage() {
                                 {session.completed ? 'Completed' : 'Pending'}
                               </Badge>
                             </div>
-                            <h3 className="mt-1 text-sm font-semibold text-slate-900">
+                            <h3 className="mt-1 text-sm font-semibold text-slate-100">
                               {session.chapterName}
                             </h3>
-                            <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+                            <p className="mt-0.5 text-xs text-slate-400 tabular-nums">
                               {formatDuration(session.durationMinutes)} ·{' '}
                               Lectures: {session.lecturesCompleted} · PYQs:{' '}
                               {session.pyqsAttempted} ({session.pyqsCorrect}✓ /{' '}
@@ -189,7 +189,7 @@ export function StudyTrackerPage() {
                               {session.revisionSessions}
                             </p>
                             {session.notes && (
-                              <p className="mt-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs text-slate-600">
+                              <p className="mt-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs text-slate-300">
                                 {session.notes}
                               </p>
                             )}
@@ -204,7 +204,7 @@ export function StudyTrackerPage() {
                               setEditing(session);
                               setModalOpen(true);
                             }}
-                            className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+                            className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
                           >
                             <Pencil className="h-4 w-4" />
                           </button>
@@ -212,7 +212,7 @@ export function StudyTrackerPage() {
                             type="button"
                             aria-label="Delete study session"
                             onClick={() => setDeleteTarget(session)}
-                            className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                            className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-500/15 hover:text-rose-300 cursor-pointer"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>

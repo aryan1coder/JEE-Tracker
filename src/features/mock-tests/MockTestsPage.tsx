@@ -30,10 +30,10 @@ export function MockTestsPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-lg font-bold text-slate-900">
+          <h1 className="text-lg font-bold text-slate-50">
             Mock Test Analyzer
           </h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             Track scores, negative marks, accuracy, and mistake patterns
           </p>
         </div>

@@ -120,10 +120,10 @@ export function LecturesPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-lg font-bold text-slate-900">
+          <h1 className="text-lg font-bold text-slate-50">
             YouTube Lecture Tracker
           </h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             Track chapter-wise PW Manzil &amp; JEE lectures with in-app resume
           </p>
         </div>
@@ -141,21 +141,21 @@ export function LecturesPage() {
 
       {/* Active Player View */}
       {activeLecture && (
-        <Card className="space-y-3 border-blue-200">
+        <Card className="min-w-0 space-y-3 overflow-hidden border-cyan-400/30">
           <div className="flex items-start justify-between gap-2">
             <div>
               <button
                 type="button"
                 onClick={() => navigate('/lectures')}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-400 hover:underline cursor-pointer"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 All Lectures
               </button>
-              <h2 className="mt-1 text-base font-bold text-slate-900">
+              <h2 className="mt-1 text-base font-bold text-slate-50">
                 {activeLecture.title}
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 {activeLecture.subject} · {activeLecture.chapterName}
               </p>
             </div>
@@ -192,10 +192,10 @@ export function LecturesPage() {
               key={subj}
               type="button"
               onClick={() => setSubjectFilter(subj)}
-              className={`min-h-[34px] rounded-lg px-2.5 text-xs font-semibold cursor-pointer ${
+              className={`min-h-[34px] rounded-lg border px-2.5 text-xs font-semibold cursor-pointer ${
                 subjectFilter === subj
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  ? 'border-cyan-400/40 bg-cyan-500/20 text-cyan-200'
+                  : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
               }`}
             >
               {subj}
@@ -211,8 +211,8 @@ export function LecturesPage() {
               onClick={() => setStatusFilter(st)}
               className={`min-h-[32px] rounded-lg border px-2.5 text-[11px] font-semibold cursor-pointer ${
                 statusFilter === st
-                  ? 'border-blue-600 bg-blue-50 text-blue-700'
-                  : 'border-slate-200 bg-white text-slate-600'
+                  ? 'border-blue-400/40 bg-blue-500/20 text-blue-200'
+                  : 'border-white/10 bg-white/5 text-slate-400 hover:bg-white/10'
               }`}
             >
               {st}
@@ -242,13 +242,13 @@ export function LecturesPage() {
       ) : (
         <div className="space-y-2.5">
           {filtered.map((lec) => (
-            <Card key={lec.id} padding="sm">
+            <Card key={lec.id} padding="sm" interactive>
               <div className="flex items-start gap-3">
                 <img
                   src={getYouTubeThumbnailUrl(lec.youtubeVideoId)}
                   alt={lec.title}
                   loading="lazy"
-                  className="h-16 w-24 shrink-0 rounded-xl border border-slate-200 object-cover bg-slate-100"
+                  className="h-16 w-24 shrink-0 rounded-xl border border-white/15 object-cover bg-slate-900"
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -264,10 +264,10 @@ export function LecturesPage() {
                       </Badge>
                     )}
                   </div>
-                  <h3 className="mt-1 truncate text-sm font-bold text-slate-900">
+                  <h3 className="mt-1 truncate text-sm font-bold text-slate-100">
                     {lec.title}
                   </h3>
-                  <div className="truncate text-xs text-slate-500">
+                  <div className="truncate text-xs text-slate-400">
                     {lec.chapterName}
                   </div>
                   <div className="mt-1.5 flex items-center gap-2">
@@ -278,11 +278,11 @@ export function LecturesPage() {
                         tone={lec.status === 'COMPLETED' ? 'green' : 'blue'}
                       />
                     </div>
-                    <span className="text-[11px] font-bold text-slate-700 tabular-nums">
+                    <span className="text-[11px] font-bold text-cyan-300 tabular-nums">
                       {lec.watchedPercentage}%
                     </span>
                   </div>
-                  <div className="mt-1 text-[11px] text-slate-500 tabular-nums">
+                  <div className="mt-1 text-[11px] text-slate-400 tabular-nums">
                     Resume: {formatVideoTime(lec.lastPositionSeconds)}
                     {lec.durationSeconds > 0
                       ? ` / ${formatVideoTime(lec.durationSeconds)}`
@@ -291,7 +291,7 @@ export function LecturesPage() {
                 </div>
               </div>
 
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2">
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2">
                 <Button
                   size="sm"
                   onClick={() => navigate(`/lectures/${lec.id}`)}
@@ -307,7 +307,7 @@ export function LecturesPage() {
                       setEditing(lec);
                       setModalOpen(true);
                     }}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
                   >
                     <Pencil className="h-4 w-4" />
                   </button>
@@ -315,7 +315,7 @@ export function LecturesPage() {
                     type="button"
                     aria-label="Delete lecture"
                     onClick={() => setDeleteTarget(lec)}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-500/15 hover:text-rose-300 cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -329,20 +329,20 @@ export function LecturesPage() {
       {/* Recently Watched */}
       {recentlyWatched.length > 0 && (
         <Card padding="sm">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
             Recently Watched
           </h2>
-          <ul className="mt-2 divide-y divide-slate-100">
+          <ul className="mt-2 divide-y divide-white/10">
             {recentlyWatched.map((lec) => (
               <li
                 key={lec.id}
                 className="flex items-center justify-between gap-2 py-2 text-xs"
               >
                 <div className="min-w-0">
-                  <div className="truncate font-semibold text-slate-900">
+                  <div className="truncate font-semibold text-slate-100">
                     {lec.title}
                   </div>
-                  <div className="text-[11px] text-slate-500">
+                  <div className="text-[11px] text-slate-400">
                     {lec.chapterName} · {lec.watchedPercentage}%
                   </div>
                 </div>
@@ -362,17 +362,17 @@ export function LecturesPage() {
       {/* Chapter-wise Lecture Progress */}
       {chapterSummaries.length > 0 && (
         <Card padding="sm">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
             Chapter-wise Lecture Progress
           </h2>
           <div className="mt-2 space-y-2.5">
             {chapterSummaries.map((cs) => (
               <div key={cs.chapterId} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="truncate font-semibold text-slate-800">
+                  <span className="truncate font-semibold text-slate-200">
                     {cs.subject}: {cs.chapterName}
                   </span>
-                  <span className="shrink-0 text-[11px] font-semibold text-slate-600 tabular-nums">
+                  <span className="shrink-0 text-[11px] font-semibold text-slate-300 tabular-nums">
                     {cs.summary.completedLectures}/{cs.summary.totalLectures}{' '}
                     done ({cs.summary.overallWatchedPercentage}%)
                   </span>
